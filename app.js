@@ -1,6 +1,6 @@
 'use strict';
 // 배포용 카카오 JavaScript 키를 따옴표 안에 입력하세요. 비워 두면 예시 데이터 모드입니다.
-const KAKAO_JS_KEY = '';
+const KAKAO_JS_KEY = 'be37cf000ae6117de7466bcbf3533577';
 const $=id=>document.getElementById(id), won=n=>n.toLocaleString('ko-KR')+'원', esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const seed=PLACES.map(p=>({...p,key:'demo:'+p.id,address:p.note||'서울',weight:p.defaultWeight||5}));
 let origin={...seed[0]}, candidates=seed.slice(1,6).map(p=>({...p})), hits=[], map=null, service=null, sdkLoaded=false, overlays=[], line=null, pagination=null, generation=0, searchGeneration=0, last=null, matrixCache=null, busy=false;
