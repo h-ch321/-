@@ -1,0 +1,10 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {mergeSort,buildGraph,solve}=require('./algorithms');
+const {fromMatrix}=require('./api');
+const p=[{id:0,name:'출발',fee:0,dwell:0},{id:1,name:'A',fee:1000,dwell:30},{id:2,name:'B',fee:2000,dwell:60,category:'한강'},{id:3,name:'C',fee:0,dwell:20,category:'한강'}];
+const raw={code:'Ok',distances:p.map((a,i)=>p.map((b,j)=>i===j?0:1000+300*i+200*j)),durations:p.map((a,i)=>p.map((b,j)=>i===j?0:200+60*i+30*j))};
+const d=fromMatrix(raw,p,'mock'),g=buildGraph(d,p,22),opt={minutes:240,returnHome:true,weights:{1:7,2:9,3:8},nodeLimit:500000};
+assert.equal(d.routes.length,12);assert.deepEqual(mergeSort([3,1,2],(a,b)=>a-b),[1,2,3]);
+const r=solve(p,g,opt);assert.equal(r.best.score,16);assert.equal(r.best.path.length,2);assert(r.dp.upper>=r.best.score);assert(!r.cut);assert(r.best.cost<=70000);assert(r.best.time+60<=240);assert.equal(solve(p,g,{...opt,minutes:60}).best.path.length,0);assert(solve(p,g,{...opt,nodeLimit:1}).cut);
+const subset=[p[0],p[3]].map((x,id)=>({...x,id}));const raw2={code:'Ok',distances:[[0,1500],[1900,0]],durations:[[0,300],[360,0]]};const rr=solve(subset,buildGraph(fromMatrix(raw2,subset,'mock'),subset,22),{...opt,weights:{1:8}});assert.deepEqual(rr.best.path,[1]);assert.equal(rr.best.score,8);console.log('PASS: dynamic graph, sorting, constraints, DP bound, search limit, deletion/reindexing, 60min. Mock data only.');
